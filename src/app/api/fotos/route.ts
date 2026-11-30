@@ -14,6 +14,12 @@ const getR2KeyFromUrl = (url: string) => {
   if (url.startsWith('noticias/')) {
     return url
   }
+  if (url.startsWith('https://')) {
+    const parsedUrl = new URL(url)
+    if (parsedUrl.hostname.endsWith('.blob.vercel-storage.com')) {
+      return url
+    }
+  }
   throw new Error('URL de foto no válida para R2: ' + url)
 }
 
@@ -73,10 +79,11 @@ export async function POST(req: NextRequest) {
     const randomString = Math.random().toString(36).substring(7)
     const extension = file.name.split('.').pop() ?? 'jpg'
     const fileName = `noticia_${noticiaId}_${timestamp}_${randomString}.${extension}`
-    const fileUrl = `/uploads/noticias/${fileName}`
-
     const buffer = Buffer.from(await file.arrayBuffer())
-    await uploadImageToR2(fileName, buffer, file.type)
+    const storedUrl = await uploadImageToR2(fileName, buffer, file.type)
+    const fileUrl = storedUrl.startsWith('https://')
+      ? storedUrl
+      : `/uploads/noticias/${fileName}`
 
     const foto = await prisma.noticiaFoto.create({
       data: {

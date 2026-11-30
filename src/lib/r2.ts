@@ -90,12 +90,12 @@ export const uploadImageToR2 = async (
   }
 
   if (vercelEnabled) {
-    await put(key, Buffer.from(body), {
+    const blob = await put(key, Buffer.from(body), {
       access: 'public',
       addRandomSuffix: false,
       contentType,
     })
-    return key
+    return blob.url
   }
 
   await ensureLocalUploadsDir()
@@ -135,6 +135,11 @@ export const getImageFromR2 = async (filename: string) => {
 }
 
 export const deleteImageFromR2 = async (filename: string) => {
+  if (filename.startsWith('https://') && filename.includes('.blob.vercel-storage.com/')) {
+    await del(filename)
+    return
+  }
+
   const key = normalizeKey(filename)
 
   if (r2Enabled && client) {
