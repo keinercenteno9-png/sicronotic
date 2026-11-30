@@ -268,21 +268,6 @@ export default function LoginPage() {
                 </motion.div>
 
                 <motion.div
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ delay: 0.5 }}
-                  className="flex items-center justify-between text-sm"
-                >
-                  <label className="flex items-center space-x-2 cursor-pointer">
-                    <input type="checkbox" className="rounded border-green-300 text-green-600 focus:ring-green-500 cursor-pointer" />
-                    <span className="text-gray-600">Recordarme</span>
-                  </label>
-                  <a href="#" className="text-green-600 hover:text-green-700 font-medium transition-colors">
-                    ¿Olvidaste tu contraseña?
-                  </a>
-                </motion.div>
-
-                <motion.div
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.6 }}

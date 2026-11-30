@@ -23,27 +23,23 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const { nombres, apellidos, cedula, email, password, adminCode: submittedCode } =
-      body as Record<string, unknown>;
+    const {
+      nombres,
+      apellidos,
+      cedula,
+      email,
+      password,
+      adminCode: submittedCode,
+      verifyOnly,
+    } = body as Record<string, unknown>;
 
-    if (
-      typeof nombres !== "string" ||
-      typeof apellidos !== "string" ||
-      typeof cedula !== "string" ||
-      typeof email !== "string" ||
-      typeof password !== "string" ||
-      typeof submittedCode !== "string"
-    ) {
+    if (typeof submittedCode !== "string") {
       return NextResponse.json(
-        { success: false, error: "Completa todos los campos" },
+        { success: false, error: "Ingresa el código de administrador" },
         { status: 400 },
       );
     }
 
-    const cleanNombres = nombres.trim();
-    const cleanApellidos = apellidos.trim();
-    const cleanCedula = cedula.trim();
-    const cleanEmail = email.trim().toLowerCase();
     const codeBuffer = Buffer.from(adminCode);
     const submittedBuffer = Buffer.from(submittedCode.trim());
     const validCode =
@@ -56,6 +52,28 @@ export async function POST(request: NextRequest) {
         { status: 403 },
       );
     }
+
+    if (verifyOnly === true) {
+      return NextResponse.json({ success: true });
+    }
+
+    if (
+      typeof nombres !== "string" ||
+      typeof apellidos !== "string" ||
+      typeof cedula !== "string" ||
+      typeof email !== "string" ||
+      typeof password !== "string"
+    ) {
+      return NextResponse.json(
+        { success: false, error: "Completa todos los campos" },
+        { status: 400 },
+      );
+    }
+
+    const cleanNombres = nombres.trim();
+    const cleanApellidos = apellidos.trim();
+    const cleanCedula = cedula.trim();
+    const cleanEmail = email.trim().toLowerCase();
 
     if (
       cleanNombres.length < 2 ||
@@ -98,7 +116,7 @@ export async function POST(request: NextRequest) {
       {
         success: true,
         userId: user.id,
-        message: "Cuenta de profesor creada. Ya puedes iniciar sesión.",
+        message: "Cuenta de profesor creada exitosamente.",
       },
       { status: 201 },
     );
