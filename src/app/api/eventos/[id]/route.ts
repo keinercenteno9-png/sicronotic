@@ -2,6 +2,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import type { Prisma } from '@prisma/client'
 import { prisma } from '@/lib/prisma'
+import { requireTeacher } from '@/lib/require-teacher'
 
 // GET - Obtener todos los eventos
 export async function GET(request: NextRequest) {
@@ -56,6 +57,9 @@ export async function GET(request: NextRequest) {
 
 // POST - Crear un nuevo evento
 export async function POST(request: NextRequest) {
+  const unauthorized = await requireTeacher()
+  if (unauthorized) return unauthorized
+
   console.log('🟡 POST /api/eventos - INICIANDO')
   
   try {
@@ -155,6 +159,38 @@ export async function POST(request: NextRequest) {
         details: error instanceof Error ? error.message : String(error)
       },
       { status: 500 }
+    )
+  }
+}
+
+export async function DELETE(
+  request: NextRequest,
+  { params }: { params: Promise<{ id: string }> },
+) {
+  const unauthorized = await requireTeacher()
+  if (unauthorized) return unauthorized
+
+  try {
+    const { id } = await params
+    await prisma.evento.delete({ where: { id } })
+    return NextResponse.json({ success: true, message: 'Evento eliminado' })
+  } catch (error) {
+    if (
+      error &&
+      typeof error === 'object' &&
+      'code' in error &&
+      error.code === 'P2025'
+    ) {
+      return NextResponse.json(
+        { success: false, error: 'Evento no encontrado' },
+        { status: 404 },
+      )
+    }
+
+    console.error('Error al eliminar evento:', error)
+    return NextResponse.json(
+      { success: false, error: 'No se pudo eliminar el evento' },
+      { status: 500 },
     )
   }
 }

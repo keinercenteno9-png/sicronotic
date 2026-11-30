@@ -2,6 +2,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
 import { uploadImageToR2, deleteImageFromR2 } from '@/lib/r2'
+import { requireTeacher } from '@/lib/require-teacher'
 
 const validTypes = ['image/jpeg', 'image/png', 'image/jpg', 'image/gif', 'image/webp']
 const maxSize = 5 * 1024 * 1024
@@ -18,6 +19,9 @@ const getR2KeyFromUrl = (url: string) => {
 
 // POST - Subir foto
 export async function POST(req: NextRequest) {
+  const unauthorized = await requireTeacher()
+  if (unauthorized) return unauthorized
+
   console.log('📸 POST /api/fotos - Iniciando...')
   
   try {
@@ -137,6 +141,9 @@ export async function GET(req: NextRequest) {
 
 // DELETE - Eliminar una foto
 export async function DELETE(req: NextRequest) {
+  const unauthorized = await requireTeacher()
+  if (unauthorized) return unauthorized
+
   console.log('📸 DELETE /api/fotos')
   
   try {

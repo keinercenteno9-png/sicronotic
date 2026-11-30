@@ -2,6 +2,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import type { Prisma } from '@prisma/client'
 import { prisma } from '@/lib/prisma'
+import { requireTeacher } from '@/lib/require-teacher'
 
 // GET - Obtener todos los eventos
 export async function GET(request: NextRequest) {
@@ -57,6 +58,9 @@ export async function GET(request: NextRequest) {
 
 // POST - Crear un nuevo evento
 export async function POST(request: NextRequest) {
+  const unauthorized = await requireTeacher()
+  if (unauthorized) return unauthorized
+
   console.log('🟡 POST /api/eventos - INICIANDO')
   
   try {

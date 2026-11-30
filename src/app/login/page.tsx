@@ -5,6 +5,7 @@ import { motion } from 'framer-motion'
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import { signIn, useSession } from 'next-auth/react'
+import Link from 'next/link'
 import { Mail, Lock, ArrowRight, Clock, Eye, EyeOff, ArrowLeft, AlertCircle } from 'lucide-react'
 
 export default function LoginPage() {
@@ -18,8 +19,6 @@ export default function LoginPage() {
     email: '',
     password: ''
   })
-  const [isMounted, setIsMounted] = useState<boolean>(() => typeof window !== 'undefined')
-
   // Redirigir si ya está autenticado
   useEffect(() => {
     if (status === 'authenticated') {
@@ -81,7 +80,7 @@ export default function LoginPage() {
   }
 
   // Mostrar loading mientras se verifica autenticación
-  if (!isMounted || status === 'loading') {
+  if (status === 'loading') {
     return (
       <div className="min-h-screen overflow-hidden relative">
         <div 
@@ -316,9 +315,9 @@ export default function LoginPage() {
                 className="text-center mt-8 text-sm text-gray-600"
               >
                 ¿No tienes una cuenta?{' '}
-                <a href="#" className="text-green-600 hover:text-green-700 font-semibold transition-colors">
+                <Link href="/registro" className="text-green-600 hover:text-green-700 font-semibold transition-colors">
                   Regístrate gratis
-                </a>
+                </Link>
               </motion.p>
             </div>
           </motion.div>

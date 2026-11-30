@@ -362,7 +362,7 @@ function useNotificaciones() {
 // Componente principal
 export default function CalendarioPage(): React.ReactElement {
   const { role } = useCurrentUser()
-  const isAdmin = role === 'ADMIN'
+  const isAdmin = role === 'ADMIN' || role === 'PROFESOR'
   const [fechaActual, setFechaActual] = useState<Date>(new Date())
   const [mostrarModal, setMostrarModal] = useState<boolean>(false)
   const [eventoSeleccionado, setEventoSeleccionado] = useState<Evento | null>(null)

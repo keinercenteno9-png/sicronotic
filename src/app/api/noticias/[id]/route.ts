@@ -3,6 +3,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
 import { unlink } from 'fs/promises'
 import { join } from 'path'
+import { requireTeacher } from '@/lib/require-teacher'
 
 export async function GET(
   request: NextRequest,
@@ -54,6 +55,9 @@ export async function DELETE(
   request: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
+  const unauthorized = await requireTeacher()
+  if (unauthorized) return unauthorized
+
   try {
     const { id } = await params
 
@@ -111,6 +115,9 @@ export async function PUT(
   request: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
+  const unauthorized = await requireTeacher()
+  if (unauthorized) return unauthorized
+
   try {
     const { id } = await params
     const body = await request.json()

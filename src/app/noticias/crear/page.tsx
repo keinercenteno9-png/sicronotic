@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
+import { useCurrentUser } from '@/hooks/useCurrentUser'
 import Link from 'next/link'
 import { useEditor, EditorContent, type Editor } from '@tiptap/react'
 import StarterKit from '@tiptap/starter-kit'
@@ -185,7 +186,8 @@ const MenuBar = ({ editor }: { editor: Editor | null }) => {
 
 export default function CrearNoticiaPage() {
   const router = useRouter()
-  const [isMounted, setIsMounted] = useState<boolean>(() => typeof window !== 'undefined')
+  const { role, isLoading: isUserLoading } = useCurrentUser()
+  const canEdit = role === 'ADMIN' || role === 'PROFESOR'
   const [isLoading, setIsLoading] = useState(false)
   const [destacadasCount, setDestacadasCount] = useState(0)
   
@@ -205,6 +207,12 @@ export default function CrearNoticiaPage() {
   })
 
   const [errores, setErrores] = useState<Record<string, string>>({})
+
+  useEffect(() => {
+    if (!isUserLoading && !canEdit) {
+      router.replace('/noticias')
+    }
+  }, [canEdit, isUserLoading, router])
 
   const editor = useEditor({
     extensions: [
@@ -499,8 +507,12 @@ export default function CrearNoticiaPage() {
     console.log('=====================================')
   }
 
-  if (!isMounted) {
-    return null
+  if (isUserLoading || !canEdit) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-gray-950">
+        <div className="h-12 w-12 animate-spin rounded-full border-b-2 border-green-500" />
+      </div>
+    )
   }
 
   return (

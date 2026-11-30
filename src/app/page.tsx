@@ -17,7 +17,7 @@ import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 
 export default function LandingPage() {
   const { data: session } = useSession()
-  const isAdmin = session?.user?.role === 'ADMIN'
+  const canEdit = ['ADMIN', 'PROFESOR'].includes(session?.user?.role ?? '')
 
   return (
     <div className="relative min-h-screen bg-gradient-to-br from-black via-green-950/20 to-black">
@@ -109,7 +109,7 @@ export default function LandingPage() {
             </NavigationMenu> 
 
             {/* Botón Iniciar Sesión Profesor / Cerrar sesión admin */}
-            {isAdmin ? (
+            {canEdit ? (
               <Button
                 onClick={() => signOut({ callbackUrl: '/' })}
                 className="group relative overflow-hidden rounded-full border border-red-500/50 bg-gradient-to-r from-red-700/80 to-red-600/80 px-6 py-2 text-white shadow-lg shadow-red-900/30 backdrop-blur-sm transition-all hover:scale-105 hover:border-red-400 hover:shadow-red-500/40"
@@ -147,7 +147,7 @@ export default function LandingPage() {
                 </Link>
                 
                 <div className="my-2 h-px bg-gradient-to-r from-transparent via-green-500/50 to-transparent" />
-                {!isAdmin ? (
+                {!canEdit ? (
                   <Link href="/login" className="flex items-center gap-3 rounded-lg px-4 py-3 text-white/80 transition-colors hover:bg-green-900/40 hover:text-white">
                     <LogIn className="h-5 w-5" />
                     <span>Iniciar Sesión (Profesor)</span>

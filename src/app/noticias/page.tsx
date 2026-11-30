@@ -430,7 +430,7 @@ function GaleriaFotosModal({
 export default function NoticiasPage() {
   const router = useRouter()
   const { role } = useCurrentUser()
-  const isAdmin = role === 'ADMIN'
+  const isAdmin = role === 'ADMIN' || role === 'PROFESOR'
   const [categoriaSeleccionada, setCategoriaSeleccionada] = useState('todas')
   const [busqueda, setBusqueda] = useState('')
   const [noticiaSeleccionada, setNoticiaSeleccionada] = useState<Noticia | null>(null)

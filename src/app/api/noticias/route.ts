@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import type { Prisma } from '@prisma/client'
 import { prisma } from '@/lib/prisma'
+import { requireTeacher } from '@/lib/require-teacher'
 import { unlink } from 'fs/promises'
 import { join } from 'path'
 
@@ -76,6 +77,9 @@ export async function GET(request: NextRequest) {
 }
 
 export async function POST(request: NextRequest) {
+  const unauthorized = await requireTeacher()
+  if (unauthorized) return unauthorized
+
   console.log('🟡 POST /api/noticias')
   
   try {
@@ -168,6 +172,9 @@ export async function POST(request: NextRequest) {
 }
 
 export async function DELETE(request: NextRequest) {
+  const unauthorized = await requireTeacher()
+  if (unauthorized) return unauthorized
+
   console.log('🔴 DELETE /api/noticias')
   
   try {
@@ -225,6 +232,9 @@ export async function DELETE(request: NextRequest) {
 }
 
 export async function PUT(request: NextRequest) {
+  const unauthorized = await requireTeacher()
+  if (unauthorized) return unauthorized
+
   console.log('🟠 PUT /api/noticias')
   
   try {

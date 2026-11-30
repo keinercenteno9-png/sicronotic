@@ -31,6 +31,18 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 
 ## Deploy on Vercel
 
+### Login and registro de profesores
+
+Configura estas variables en **Vercel → Project → Settings → Environment Variables** y vuelve a desplegar:
+
+- `NEXTAUTH_SECRET`: secreto aleatorio para firmar las sesiones. Puedes generarlo con `node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"`.
+- `NEXTAUTH_URL`: URL pública completa de la aplicación, por ejemplo `https://tu-dominio.vercel.app`.
+- `ADMIN_REGISTRATION_CODE`: código privado que se pedirá en `/registro` para crear cuentas con rol `PROFESOR`. No uses un valor fácil de adivinar ni lo publiques en el frontend.
+
+Para desarrollo local, coloca esas mismas variables en `.env.local` (no subas ese archivo al repositorio). La base de datos también debe tener `DATABASE_URL` configurada en Vercel.
+
+El público puede consultar noticias y calendario sin iniciar sesión. Solo usuarios `PROFESOR` y `ADMIN` pueden iniciar sesión y publicar, editar o eliminar contenido; las APIs también verifican esos permisos.
+
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
