@@ -90,7 +90,7 @@ export default function LoginPage() {
         <div className="fixed inset-0 -z-20 bg-black/40 backdrop-blur-sm" />
         <div className="container mx-auto px-4 min-h-screen flex items-center justify-center">
           <div className="w-full max-w-md mx-auto">
-            <div className="bg-white/60 backdrop-blur-xl rounded-3xl border border-white/50 shadow-2xl p-8">
+            <div className="bg-white/60 backdrop-blur-xl rounded-3xl border border-white/50 shadow-2xl p-5 sm:p-8">
               <div className="text-center">
                 <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-green-600 mx-auto mb-4"></div>
                 <p className="text-gray-600">Cargando...</p>
@@ -146,7 +146,7 @@ export default function LoginPage() {
 
       {/* Contenido principal */}
       <div className="container mx-auto px-4 min-h-screen flex items-center justify-center relative z-10">
-        <div className="grid lg:grid-cols-2 gap-12 items-center max-w-6xl w-full">
+        <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center max-w-6xl w-full py-20 sm:py-12">
           {/* Lado izquierdo - Información */}
           <motion.div
             initial={{ opacity: 0, x: -50 }}
@@ -163,7 +163,7 @@ export default function LoginPage() {
                 <Clock className="w-20 h-20 text-green-600 mb-8" />
               </div>
             </motion.div>
-            <h1 className="text-5xl font-bold mb-6 bg-gradient-to-r from-white via-white to-black bg-clip-text text-transparent" style={{ textShadow: '2px 2px 4px rgba(0,0,0,0.5)' }}>
+            <h1 className="text-4xl font-bold mb-6 bg-gradient-to-r from-white via-white to-black bg-clip-text text-transparent xl:text-5xl" style={{ textShadow: '2px 2px 4px rgba(0,0,0,0.5)' }}>
               Bienvenido a SICRONOTIC
             </h1>
             <p className="text-xl mb-8 leading-relaxed text-white drop-shadow-lg" style={{ textShadow: '1px 1px 2px black', color: 'white' }}>
@@ -198,7 +198,7 @@ export default function LoginPage() {
             transition={{ duration: 0.6, type: 'spring' }}
             className="w-full max-w-md mx-auto lg:mx-0 lg:ml-auto"
           >
-            <div className="bg-white/60 backdrop-blur-xl rounded-3xl border border-white/50 shadow-2xl p-8">
+            <div className="bg-white/60 backdrop-blur-xl rounded-3xl border border-white/50 shadow-2xl p-5 sm:p-8">
               <motion.div
                 initial={{ scale: 0 }}
                 animate={{ scale: 1 }}

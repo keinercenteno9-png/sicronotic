@@ -605,7 +605,7 @@ export default function CrearNoticiaPage() {
 
         <Toaster position="top-right" richColors />
         
-        <div className="relative z-10 container mx-auto px-4 max-w-4xl py-8">
+        <div className="relative z-10 container mx-auto w-full max-w-4xl px-3 py-5 sm:px-4 sm:py-8">
           <div className="mb-8 animate-fade-in">
             <Link href="/noticias">
               <button className="group flex items-center space-x-2 text-gray-300 hover:text-green-400 transition-all duration-300 mb-4">
@@ -615,12 +615,12 @@ export default function CrearNoticiaPage() {
             </Link>
             
             <div className="text-center">
-              <div className="inline-flex items-center justify-center space-x-2 mb-4">
-                <Sparkles className="w-8 h-8 text-green-500 animate-pulse-slow" />
-                <h1 className="text-5xl font-bold bg-gradient-to-r from-green-400 via-emerald-500 to-teal-500 bg-clip-text text-transparent animate-gradient">
+              <div className="flex items-center justify-center gap-2 mb-4">
+                <Sparkles className="hidden h-8 w-8 shrink-0 text-green-500 animate-pulse-slow sm:block" />
+                <h1 className="text-3xl font-bold bg-gradient-to-r from-green-400 via-emerald-500 to-teal-500 bg-clip-text text-transparent animate-gradient sm:text-5xl">
                   Crear Nueva Noticia
                 </h1>
-                <Sparkles className="w-8 h-8 text-green-500 animate-pulse-slow" />
+                <Sparkles className="hidden h-8 w-8 shrink-0 text-green-500 animate-pulse-slow sm:block" />
               </div>
               <p className="text-gray-400 mt-2">
                 Comparte información importante con la comunidad escolar
@@ -629,7 +629,7 @@ export default function CrearNoticiaPage() {
           </div>
 
           <div className="glass-effect rounded-2xl shadow-2xl overflow-hidden transform transition-all duration-500 hover:shadow-green-900/20">
-            <div className="p-8 space-y-6">
+            <div className="p-4 space-y-5 sm:p-8 sm:space-y-6">
               {/* Título */}
               <div className="group">
                 <label className="block text-sm font-semibold text-gray-300 mb-2">
@@ -864,7 +864,7 @@ export default function CrearNoticiaPage() {
               </div>
 
               {/* Botones */}
-              <div className="flex gap-4 pt-4">
+              <div className="flex flex-col-reverse gap-3 pt-4 sm:flex-row sm:gap-4">
                 <button
                   type="button"
                   onClick={() => router.back()}

@@ -674,8 +674,8 @@ export default function CalendarioPage(): React.ReactElement {
           animate={{ opacity: 1, y: 0 }}
           className="mb-8"
         >
-          <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4">
-            <div className="flex items-center gap-4">
+          <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+            <div className="flex min-w-0 items-center gap-3 sm:gap-4">
               <Link href="/">
                 <motion.button 
                   whileHover={{ scale: 1.05 }}
@@ -683,7 +683,7 @@ export default function CalendarioPage(): React.ReactElement {
                   className="px-4 py-2 text-white/60 hover:text-white transition-all rounded-xl bg-white/5 backdrop-blur-sm hover:bg-white/10 flex items-center gap-2"
                 >
                   <ChevronLeft className="w-4 h-4" />
-                  Volver
+                  <span className="hidden sm:inline">Volver</span>
                 </motion.button>
               </Link>
               
@@ -695,7 +695,7 @@ export default function CalendarioPage(): React.ReactElement {
                   </div>
                 </div>
                 <div>
-                  <h1 className="text-2xl font-bold bg-gradient-to-r from-white to-white/60 bg-clip-text text-transparent">
+                  <h1 className="text-lg font-bold bg-gradient-to-r from-white to-white/60 bg-clip-text text-transparent sm:text-2xl">
                     Calendario De Eventos
                   </h1>
                   <p className="text-xs text-white/40">Organiza tus eventos con estilo</p>
@@ -703,7 +703,7 @@ export default function CalendarioPage(): React.ReactElement {
               </div>
             </div>
             
-            <div className="flex items-center gap-3">
+            <div className="flex w-full flex-wrap items-center gap-2 sm:gap-3 lg:w-auto">
               <motion.button
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
@@ -714,28 +714,28 @@ export default function CalendarioPage(): React.ReactElement {
                 <RefreshCw className={`w-4 h-4 text-white/60 ${refreshing ? 'animate-spin' : ''}`} />
               </motion.button>
 
-              <div className="flex bg-white/5 backdrop-blur-sm rounded-2xl p-1">
+              <div className="ml-auto flex bg-white/5 backdrop-blur-sm rounded-2xl p-1 sm:ml-0">
                 <button
                   onClick={() => setVista('mes')}
-                  className={`px-5 py-2 rounded-xl transition-all flex items-center gap-2 ${
+                  className={`px-3 py-2 rounded-xl transition-all flex items-center gap-1.5 sm:px-5 sm:gap-2 ${
                     vista === 'mes' 
                       ? 'bg-gradient-to-r from-green-500 to-emerald-500 text-white shadow-lg shadow-green-500/30' 
                       : 'text-white/40 hover:text-white/80'
                   }`}
                 >
                   <CalendarDays className="w-4 h-4" />
-                  <span className="text-sm font-medium">Mes</span>
+                  <span className="text-xs font-medium sm:text-sm">Mes</span>
                 </button>
                 <button
                   onClick={() => setVista('dias')}
-                  className={`px-5 py-2 rounded-xl transition-all flex items-center gap-2 ${
+                  className={`px-3 py-2 rounded-xl transition-all flex items-center gap-1.5 sm:px-5 sm:gap-2 ${
                     vista === 'dias' 
                       ? 'bg-gradient-to-r from-green-500 to-emerald-500 text-white shadow-lg shadow-green-500/30' 
                       : 'text-white/40 hover:text-white/80'
                   }`}
                 >
                   <ListOrdered className="w-4 h-4" />
-                  <span className="text-sm font-medium">Días</span>
+                  <span className="text-xs font-medium sm:text-sm">Días</span>
                 </button>
               </div>
 
@@ -747,7 +747,7 @@ export default function CalendarioPage(): React.ReactElement {
                     setNuevoEvento(prev => ({ ...prev, fecha: format(new Date(), 'yyyy-MM-dd') }))
                     setMostrarModal(true)
                   }}
-                  className="bg-gradient-to-r from-green-500 to-emerald-500 text-white px-5 py-2 rounded-xl flex items-center gap-2 shadow-lg shadow-green-500/30 hover:shadow-xl transition-all"
+                  className="bg-gradient-to-r from-green-500 to-emerald-500 text-white px-3 py-2 rounded-xl flex items-center gap-2 shadow-lg shadow-green-500/30 hover:shadow-xl transition-all sm:px-5"
                 >
                   <Plus className="w-4 h-4" />
                   <span className="text-sm font-medium">Nuevo Evento</span>
@@ -773,7 +773,7 @@ export default function CalendarioPage(): React.ReactElement {
         {/* Grid principal: Calendario + Sidebar */}
         <div className="flex flex-col lg:flex-row gap-6">
           {/* Columna principal del calendario */}
-          <div className="flex-1">
+          <div className="min-w-0 flex-1">
             {/* Vista de Días */}
             {vista === 'dias' && (
               <motion.div
@@ -781,9 +781,9 @@ export default function CalendarioPage(): React.ReactElement {
                 animate={{ opacity: 1, y: 0 }}
                 className="space-y-5"
               >
-                <div className="bg-white/5 backdrop-blur-sm rounded-2xl p-5 border border-white/10">
-                  <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
-                    <div className="flex items-center gap-4">
+                <div className="bg-white/5 backdrop-blur-sm rounded-2xl p-3 sm:p-5 border border-white/10">
+                  <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                    <div className="flex min-w-0 items-center justify-between gap-2 sm:justify-start sm:gap-4">
                       <button 
                         onClick={() => cambiarFechaHoras('prev')}
                         className="p-2 hover:bg-white/10 rounded-full transition-colors"
@@ -792,9 +792,9 @@ export default function CalendarioPage(): React.ReactElement {
                       </button>
                       
                       <div className="text-center">
-                        <div className="flex items-center gap-2">
-                          <CalendarIcon className="w-5 h-5 text-green-500" />
-                          <span className="text-xl font-semibold text-white">
+                        <div className="flex items-center justify-center gap-2">
+                          <CalendarIcon className="hidden h-5 w-5 shrink-0 text-green-500 sm:block" />
+                          <span className="text-sm font-semibold text-white sm:text-xl">
                             {fechaHoras.toLocaleDateString('es-ES', { 
                               weekday: 'long', 
                               day: 'numeric', 
@@ -815,7 +815,7 @@ export default function CalendarioPage(): React.ReactElement {
                       </button>
                     </div>
 
-                    <div className="flex items-center gap-4">
+                    <div className="flex items-center justify-between gap-3 sm:justify-end sm:gap-4">
                       {!esHoy && (
                         <button
                           onClick={irAHoy}
@@ -826,13 +826,13 @@ export default function CalendarioPage(): React.ReactElement {
                         </button>
                       )}
                       
-                      <div className="flex gap-3">
-                        <div className="bg-green-500/10 rounded-xl px-3 py-2 text-center">
-                          <div className="text-2xl font-bold text-green-400">{totalEventosHoy}</div>
+                      <div className="flex gap-2 sm:gap-3">
+                        <div className="bg-green-500/10 rounded-xl px-2 py-2 text-center sm:px-3">
+                          <div className="text-xl font-bold text-green-400 sm:text-2xl">{totalEventosHoy}</div>
                           <div className="text-[10px] text-white/40">Eventos</div>
                         </div>
-                        <div className="bg-amber-500/10 rounded-xl px-3 py-2 text-center">
-                          <div className="text-2xl font-bold text-amber-400">{eventosConNotificacion}</div>
+                        <div className="bg-amber-500/10 rounded-xl px-2 py-2 text-center sm:px-3">
+                          <div className="text-xl font-bold text-amber-400 sm:text-2xl">{eventosConNotificacion}</div>
                           <div className="text-[10px] text-white/40">Recordatorios</div>
                         </div>
                       </div>
@@ -854,7 +854,7 @@ export default function CalendarioPage(): React.ReactElement {
                           } ${tieneEventos ? 'hover:bg-white/5' : ''}`}
                         >
                           <div className="flex">
-                            <div className={`w-28 p-3 text-center border-r border-white/10 flex-shrink-0 relative ${
+                            <div className={`w-16 p-2 text-center border-r border-white/10 flex-shrink-0 relative sm:w-28 sm:p-3 ${
                               esHoraActual ? 'bg-green-500/10' : ''
                             }`}>
                               <div className="flex flex-col items-center gap-1">
@@ -877,7 +877,7 @@ export default function CalendarioPage(): React.ReactElement {
                                       key={evento.id}
                                       evento={evento}
                                       onClick={() => setEventoSeleccionado(evento)}
-                                      className="w-64"
+                                      className="w-52 sm:w-64"
                                     />
                                   ))}
                                 </div>
@@ -917,7 +917,7 @@ export default function CalendarioPage(): React.ReactElement {
                 animate={{ opacity: 1, y: 0 }}
                 className="space-y-6"
               >
-                <div className="flex justify-between items-center">
+                <div className="flex items-center justify-between gap-2">
                   <motion.button
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
@@ -928,7 +928,7 @@ export default function CalendarioPage(): React.ReactElement {
                   </motion.button>
                   
                   <div className="text-center">
-                    <h2 className="text-2xl font-bold text-white">
+                    <h2 className="text-lg font-bold text-white sm:text-2xl">
                       {obtenerNombreMes(fechaActual)} {fechaActual.getFullYear()}
                     </h2>
                     <p className="text-xs text-white/40 mt-1">
@@ -946,68 +946,72 @@ export default function CalendarioPage(): React.ReactElement {
                   </motion.button>
                 </div>
 
-                <div className="grid grid-cols-7 gap-2">
-                  {diasSemana.map((dia, idx) => (
-                    <div key={idx} className="text-center py-2">
-                      <span className="text-xs font-medium text-white/40 tracking-wider">{dia}</span>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="grid grid-cols-7 gap-2">
-                  {diasDelMes.map((fecha, idx) => {
-                    const esMesActual = isSameMonth(fecha, fechaActual)
-                    const esHoy = isToday(fecha)
-                    const eventosDia = obtenerEventosDelDia(fecha)
-                    const primerEvento = eventosDia[0]
-                    const otrosEventos = eventosDia.slice(1)
-                    
-                    return (
-                      <motion.div
-                        key={idx}
-                        whileHover={{ scale: 1.02 }}
-                        transition={{ type: 'spring', stiffness: 400, damping: 25 }}
-                        className={`min-h-32 p-2 rounded-xl transition-all cursor-pointer relative ${
-                          esMesActual ? 'bg-[#0D0D0D]/80' : 'bg-[#0A0A0A]/40'
-                        } border border-white/5 hover:border-white/15 hover:shadow-lg hover:shadow-green-500/10`}
-                        onClick={() => {
-                          setNuevoEvento(prev => ({ ...prev, fecha: formatearFechaParaInput(fecha) }))
-                          setMostrarModal(true)
-                        }}
-                      >
-                        {esHoy && (
-                          <div className="absolute top-2 right-2 w-6 h-6 rounded-full bg-gradient-to-r from-green-500 to-emerald-500 flex items-center justify-center shadow-lg shadow-green-500/30">
-                            <span className="text-white text-xs font-bold">{fecha.getDate()}</span>
-                          </div>
-                        )}
-                        
-                        {!esHoy && (
-                          <div className={`text-right mb-2 text-sm ${
-                            esMesActual ? 'text-white/60' : 'text-white/30'
-                          }`}>
-                            {fecha.getDate()}
-                          </div>
-                        )}
-                        
-                        <div className="space-y-1 mt-6">
-                          {primerEvento && (
-                            <StickyNoteMes
-                              evento={primerEvento}
-                              onClick={() => manejarClickEventoDia(eventosDia)}
-                            />
-                          )}
-                          {otrosEventos.length > 0 && (
-                            <div
-                              onClick={(e) => { e.stopPropagation(); manejarClickEventoDia(eventosDia) }}
-                              className="text-xs p-1.5 bg-green-500/20 text-green-400 rounded-lg text-center cursor-pointer hover:bg-green-500/30 transition-colors font-medium"
-                            >
-                              +{otrosEventos.length} más
-                            </div>
-                          )}
+                <div className="overflow-x-auto pb-2">
+                  <div className="min-w-[560px]">
+                    <div className="grid grid-cols-7 gap-1 sm:gap-2">
+                      {diasSemana.map((dia, idx) => (
+                        <div key={idx} className="text-center py-2">
+                          <span className="text-xs font-medium text-white/40 tracking-wider">{dia}</span>
                         </div>
-                      </motion.div>
-                    )
-                  })}
+                      ))}
+                    </div>
+
+                    <div className="grid grid-cols-7 gap-1 sm:gap-2">
+                      {diasDelMes.map((fecha, idx) => {
+                        const esMesActual = isSameMonth(fecha, fechaActual)
+                        const esHoy = isToday(fecha)
+                        const eventosDia = obtenerEventosDelDia(fecha)
+                        const primerEvento = eventosDia[0]
+                        const otrosEventos = eventosDia.slice(1)
+
+                        return (
+                          <motion.div
+                            key={idx}
+                            whileHover={{ scale: 1.02 }}
+                            transition={{ type: 'spring', stiffness: 400, damping: 25 }}
+                            className={`min-h-20 p-1 rounded-lg transition-all cursor-pointer relative sm:min-h-32 sm:rounded-xl sm:p-2 ${
+                              esMesActual ? 'bg-[#0D0D0D]/80' : 'bg-[#0A0A0A]/40'
+                            } border border-white/5 hover:border-white/15 hover:shadow-lg hover:shadow-green-500/10`}
+                            onClick={() => {
+                              setNuevoEvento(prev => ({ ...prev, fecha: formatearFechaParaInput(fecha) }))
+                              setMostrarModal(true)
+                            }}
+                          >
+                            {esHoy && (
+                              <div className="absolute top-2 right-2 w-6 h-6 rounded-full bg-gradient-to-r from-green-500 to-emerald-500 flex items-center justify-center shadow-lg shadow-green-500/30">
+                                <span className="text-white text-xs font-bold">{fecha.getDate()}</span>
+                              </div>
+                            )}
+
+                            {!esHoy && (
+                              <div className={`text-right mb-2 text-sm ${
+                                esMesActual ? 'text-white/60' : 'text-white/30'
+                              }`}>
+                                {fecha.getDate()}
+                              </div>
+                            )}
+
+                            <div className="mt-2 space-y-1 sm:mt-6">
+                              {primerEvento && (
+                                <StickyNoteMes
+                                  evento={primerEvento}
+                                  onClick={() => manejarClickEventoDia(eventosDia)}
+                                />
+                              )}
+                              {otrosEventos.length > 0 && (
+                                <div
+                                  onClick={(e) => { e.stopPropagation(); manejarClickEventoDia(eventosDia) }}
+                                  className="text-xs p-1.5 bg-green-500/20 text-green-400 rounded-lg text-center cursor-pointer hover:bg-green-500/30 transition-colors font-medium"
+                                >
+                                  +{otrosEventos.length} más
+                                </div>
+                              )}
+                            </div>
+                          </motion.div>
+                        )
+                      })}
+                    </div>
+                  </div>
                 </div>
               </motion.div>
             )}
@@ -1017,7 +1021,7 @@ export default function CalendarioPage(): React.ReactElement {
           <motion.div
             initial={{ opacity: 0, x: 20 }}
             animate={{ opacity: 1, x: 0 }}
-            className="lg:w-80 space-y-6"
+            className="w-full space-y-4 lg:w-80 lg:space-y-6"
           >
             {/* Tarjeta de resumen */}
             <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-green-600/20 to-emerald-600/20 backdrop-blur-sm border border-white/10 p-5">
@@ -1123,7 +1127,7 @@ export default function CalendarioPage(): React.ReactElement {
               animate={{ scale: 1, opacity: 1, y: 0 }}
               exit={{ scale: 0.9, opacity: 0, y: 20 }}
               onClick={(e) => e.stopPropagation()}
-              className="rounded-2xl max-w-md w-full overflow-hidden"
+              className="max-h-[85dvh] w-full max-w-md overflow-y-auto rounded-2xl"
               style={{
                 background: `${eventoSeleccionado.color}15`,
                 borderColor: `${eventoSeleccionado.color}40`,
@@ -1227,7 +1231,7 @@ export default function CalendarioPage(): React.ReactElement {
               animate={{ scale: 1, opacity: 1, y: 0 }}
               exit={{ scale: 0.9, opacity: 0, y: 20 }}
               onClick={(e) => e.stopPropagation()}
-              className="bg-[#0D0D0D] rounded-2xl border border-white/10 max-w-md w-full max-h-[80vh] overflow-y-auto"
+              className="bg-[#0D0D0D] rounded-2xl border border-white/10 max-w-md w-full max-h-[80dvh] overflow-y-auto"
             >
               <div className="sticky top-0 bg-[#0D0D0D]/95 backdrop-blur-sm border-b border-white/10 p-5">
                 <div className="flex justify-between items-center">
@@ -1275,7 +1279,7 @@ export default function CalendarioPage(): React.ReactElement {
               animate={{ scale: 1, opacity: 1, y: 0 }}
               exit={{ scale: 0.9, opacity: 0, y: 20 }}
               onClick={(e) => e.stopPropagation()}
-              className="bg-[#0D0D0D] rounded-2xl border border-white/10 shadow-2xl max-w-md w-full max-h-[90vh] overflow-y-auto"
+              className="bg-[#0D0D0D] rounded-2xl border border-white/10 shadow-2xl max-w-md w-full max-h-[90dvh] overflow-y-auto"
             >
               <div className="sticky top-0 bg-[#0D0D0D]/95 backdrop-blur-sm border-b border-white/10 p-5">
                 <div className="flex justify-between items-center">

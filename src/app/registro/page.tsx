@@ -108,7 +108,7 @@ export default function RegistroPage() {
 
   return (
     <main className="flex min-h-screen items-center justify-center bg-gradient-to-br from-black via-green-950 to-black px-4 py-10">
-      <section className="w-full max-w-lg rounded-3xl border border-white/20 bg-white/10 p-8 text-white shadow-2xl backdrop-blur-xl">
+      <section className="w-full max-w-lg rounded-3xl border border-white/20 bg-white/10 p-5 text-white shadow-2xl backdrop-blur-xl sm:p-8">
         <h1 className="text-center text-3xl font-bold">
           {isCodeVerified ? 'Registro de profesor' : 'Ingresa el código de admin'}
         </h1>

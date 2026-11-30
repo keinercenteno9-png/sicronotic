@@ -255,7 +255,7 @@ function SubirFotoModal({
         initial={{ scale: 0.9, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         exit={{ scale: 0.9, opacity: 0 }}
-        className="bg-zinc-900 rounded-2xl p-6 max-w-md w-full mx-4 border border-white/10"
+        className="bg-zinc-900 rounded-2xl p-4 sm:p-6 max-w-md w-full mx-3 sm:mx-4 border border-white/10"
         onClick={(e) => e.stopPropagation()}
       >
         <h2 className="text-xl font-bold text-white mb-4 flex items-center gap-2">
@@ -371,7 +371,7 @@ function GaleriaFotosModal({
         initial={{ scale: 0.9, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         exit={{ scale: 0.9, opacity: 0 }}
-        className="bg-zinc-900 rounded-2xl p-6 max-w-4xl w-full max-h-[80vh] overflow-y-auto border border-white/10"
+        className="bg-zinc-900 rounded-2xl p-4 sm:p-6 max-w-4xl w-full max-h-[85dvh] overflow-y-auto border border-white/10"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex justify-between items-center mb-4">
@@ -774,16 +774,16 @@ export default function NoticiasPage() {
         }}
       />
 
-      <div className="container mx-auto px-4 py-8 relative z-10">
+      <div className="container mx-auto w-full max-w-screen-2xl px-3 py-4 sm:px-4 sm:py-8 relative z-10">
         
         {/* Header */}
         <motion.div
           variants={headerVariants}
           initial="hidden"
           animate="visible"
-          className="flex flex-col md:flex-row justify-between items-center mb-12 gap-6 bg-white/5 backdrop-blur-xl p-6 rounded-2xl border border-white/10"
+          className="flex flex-col md:flex-row md:justify-between items-stretch md:items-center mb-8 md:mb-12 gap-4 md:gap-6 bg-white/5 backdrop-blur-xl p-4 sm:p-6 rounded-2xl border border-white/10"
         >
-          <div className="flex items-center space-x-4">
+          <div className="flex min-w-0 items-center gap-3 sm:gap-4">
             <Link href="/">
               <motion.button 
                 whileHover={{ x: -5 }}
@@ -794,7 +794,7 @@ export default function NoticiasPage() {
               </motion.button>
             </Link>
             <div>
-              <h1 className="text-4xl font-black tracking-tighter bg-gradient-to-r from-green-400 via-emerald-500 to-green-400 bg-clip-text text-transparent">
+              <h1 className="text-2xl font-black tracking-tighter bg-gradient-to-r from-green-400 via-emerald-500 to-green-400 bg-clip-text text-transparent sm:text-4xl">
                 SICRO NOTICIAS
               </h1>
               <p className="text-gray-400 text-xs uppercase tracking-widest font-bold">
@@ -803,7 +803,7 @@ export default function NoticiasPage() {
             </div>
           </div>
           
-          <div className="flex items-center space-x-3">
+          <div className="flex w-full flex-wrap items-center gap-2 sm:gap-3 md:w-auto">
             <motion.button
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
@@ -828,14 +828,14 @@ export default function NoticiasPage() {
               </Link>
             )}
             
-            <div className="relative group">
+            <div className="relative group w-full min-w-0 sm:w-auto sm:flex-1">
               <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4 group-focus-within:text-green-400 transition-colors" />
               <input
                 type="text"
                 placeholder="Buscar noticias..."
                 value={busqueda}
                 onChange={(e) => setBusqueda(e.target.value)}
-                className="w-64 pl-10 pr-10 py-2 rounded-full bg-white/5 border border-white/10 focus:border-green-500 focus:outline-none focus:ring-2 focus:ring-green-500/20 transition-all placeholder:text-gray-500 text-sm"
+                className="w-full pl-10 pr-10 py-2 rounded-full bg-white/5 border border-white/10 focus:border-green-500 focus:outline-none focus:ring-2 focus:ring-green-500/20 transition-all placeholder:text-gray-500 text-sm sm:w-64"
               />
               {busqueda && (
                 <button
@@ -912,10 +912,10 @@ export default function NoticiasPage() {
             animate={{ opacity: 1, y: 0 }}
             className="mb-20 w-full"
           >
-            <div className="flex items-center justify-between mb-8 px-4">
-              <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center justify-between gap-3 mb-5 px-1 sm:mb-8 sm:px-4">
+              <div className="flex flex-wrap items-center gap-3">
                 <Flame className="w-6 h-6 text-orange-500 animate-pulse" />
-                <h2 className="text-3xl font-black tracking-tighter bg-gradient-to-r from-white to-gray-500 bg-clip-text text-transparent uppercase">
+                <h2 className="text-xl font-black tracking-tighter bg-gradient-to-r from-white to-gray-500 bg-clip-text text-transparent uppercase sm:text-3xl">
                   Noticias Destacadas
                 </h2>
               </div>
@@ -1186,7 +1186,7 @@ export default function NoticiasPage() {
                             <p className="text-gray-400 text-sm mb-3 line-clamp-2 flex-1">
                               {noticia.resumen}
                             </p>
-                            <div className="flex items-center justify-between text-xs text-gray-500">
+                            <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-gray-500">
                               <div className="flex items-center gap-3">
                                 <span className="flex items-center gap-1">
                                   <Clock className="w-3 h-3" />
@@ -1197,7 +1197,7 @@ export default function NoticiasPage() {
                                   {noticia.vistas}
                                 </span>
                               </div>
-                              <div className="flex items-center gap-2">
+                              <div className="flex flex-wrap items-center gap-2">
                                 <button
                                   onClick={(e) => abrirSubirFotos(noticia, e)}
                                   className="p-1 hover:bg-green-500/20 rounded-lg transition-colors"
@@ -1290,14 +1290,14 @@ export default function NoticiasPage() {
                 initial={{ scale: 0.9, y: 50 }}
                 animate={{ scale: 1, y: 0 }}
                 exit={{ scale: 0.9, y: 50 }}
-                className="bg-zinc-900 rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-white/10"
+                className="bg-zinc-900 rounded-2xl max-w-4xl w-full max-h-[90dvh] overflow-y-auto shadow-2xl border border-white/10"
                 onClick={(e) => e.stopPropagation()}
               >
                 <div className="relative">
                   <img
                     src={getImageUrl(noticiaSeleccionada.imagen) || 'https://placehold.co/800x400/1a1a1a/ffffff?text=Sin+imagen'}
                     alt={noticiaSeleccionada.titulo}
-                    className="w-full h-80 object-cover"
+                    className="w-full h-48 object-cover sm:h-80"
                     onError={(e) => {
                       e.currentTarget.src = 'https://placehold.co/800x400/1a1a1a/ffffff?text=Sin+imagen'
                     }}
@@ -1311,16 +1311,16 @@ export default function NoticiasPage() {
                   >
                     <X className="w-5 h-5" />
                   </motion.button>
-                  <div className="absolute bottom-6 left-8">
+                  <div className="absolute bottom-4 left-4 sm:bottom-6 sm:left-8">
                     <span className={`px-3 py-1 rounded-full text-xs font-bold ${getTagStyles(noticiaSeleccionada.categoria).bg} ${getTagStyles(noticiaSeleccionada.categoria).text} ${getTagStyles(noticiaSeleccionada.categoria).border}`}>
                       {getCategoriaNombre(noticiaSeleccionada.categoria)}
                     </span>
                   </div>
                 </div>
                 
-                <div className="p-8">
+                <div className="p-4 sm:p-8">
                   <h2 
-                    className="text-3xl md:text-4xl font-bold mb-6 text-white"
+                    className="text-2xl font-bold mb-4 text-white sm:mb-6 sm:text-3xl md:text-4xl"
                     style={{ color: noticiaSeleccionada.colorTexto || '#ffffff' }}
                   >
                     {noticiaSeleccionada.titulo}
@@ -1354,7 +1354,7 @@ export default function NoticiasPage() {
                     />
                   </div>
 
-                  <div className="flex justify-end gap-3 mt-8 pt-6 border-t border-white/10">
+                  <div className="flex flex-wrap justify-end gap-3 mt-8 pt-6 border-t border-white/10">
                     <motion.button
                       whileHover={{ scale: 1.05 }}
                       whileTap={{ scale: 0.95 }}
