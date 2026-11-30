@@ -55,7 +55,7 @@ export default function LandingPage() {
               <NavigationMenuList>
                 {/* Menú Noticias */}
                 <NavigationMenuItem>
-                  <NavigationMenuTrigger className="bg-transparent text-white/80 hover:text-white data-[state=open]:text-white">
+                  <NavigationMenuTrigger className="bg-transparent text-white/75 hover:bg-green-950/60 hover:text-green-300 focus:bg-green-950/60 focus:text-green-300 data-[state=open]:bg-green-950/60 data-[state=open]:text-green-300">
                     <Newspaper className="mr-2 h-4 w-4" />
                     Noticias
                   </NavigationMenuTrigger>
@@ -80,7 +80,7 @@ export default function LandingPage() {
 
                 {/* Menú Calendario */}
                 <NavigationMenuItem>
-                  <NavigationMenuTrigger className="bg-transparent text-white/80 hover:text-white data-[state=open]:text-white">
+                  <NavigationMenuTrigger className="bg-transparent text-white/75 hover:bg-green-950/60 hover:text-green-300 focus:bg-green-950/60 focus:text-green-300 data-[state=open]:bg-green-950/60 data-[state=open]:text-green-300">
                     <CalendarDays className="mr-2 h-4 w-4" />
                     Calendario
                   </NavigationMenuTrigger>

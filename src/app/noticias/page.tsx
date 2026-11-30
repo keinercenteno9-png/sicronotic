@@ -198,8 +198,8 @@ function SubirFotoModal({
       return
     }
 
-    if (file.size > 5 * 1024 * 1024) {
-      toast.error('La imagen no debe superar los 5MB')
+    if (file.size > 4 * 1024 * 1024) {
+      toast.error('La imagen no debe superar los 4MB')
       return
     }
 

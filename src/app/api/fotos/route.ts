@@ -5,7 +5,7 @@ import { uploadImageToR2, deleteImageFromR2 } from '@/lib/r2'
 import { requireTeacher } from '@/lib/require-teacher'
 
 const validTypes = ['image/jpeg', 'image/png', 'image/jpg', 'image/gif', 'image/webp']
-const maxSize = 5 * 1024 * 1024
+const maxSize = 4 * 1024 * 1024
 
 const getR2KeyFromUrl = (url: string) => {
   if (url.startsWith('/uploads/noticias/')) {
@@ -53,7 +53,7 @@ export async function POST(req: NextRequest) {
 
     if (file.size > maxSize) {
       return NextResponse.json(
-        { success: false, error: 'La imagen no debe superar los 5MB' },
+        { success: false, error: 'La imagen no debe superar los 4MB' },
         { status: 400 }
       )
     }

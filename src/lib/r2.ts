@@ -1,5 +1,6 @@
 import { S3Client, PutObjectCommand, GetObjectCommand, DeleteObjectCommand } from '@aws-sdk/client-s3'
 import { env } from 'process'
+import { del, get, put } from '@vercel/blob'
 import { mkdir, writeFile, readFile, unlink } from 'fs/promises'
 import { existsSync } from 'fs'
 import { join } from 'path'
@@ -12,11 +13,10 @@ const region = env.R2_REGION || 'auto'
 
 const blobStoreId = env.BLOB_STORE_ID
 const blobToken = env.BLOB_READ_WRITE_TOKEN
-const blobStoreIdSafe = blobStoreId ?? ''
-const blobTokenSafe = blobToken ?? ''
-
 const r2Enabled = Boolean(bucket && endpoint && accessKeyId && secretAccessKey)
-const vercelEnabled = Boolean(blobStoreIdSafe && blobTokenSafe)
+const vercelEnabled = Boolean(
+  (blobStoreId && env.VERCEL_OIDC_TOKEN) || blobToken
+)
 
 let client: S3Client | undefined
 
@@ -90,22 +90,11 @@ export const uploadImageToR2 = async (
   }
 
   if (vercelEnabled) {
-    const url = `https://api.vercel.com/v1/blob/stores/${blobStoreIdSafe}/objects/${encodeURIComponent(key)}`
-    const payload = Buffer.isBuffer(body) ? body : Buffer.from(body)
-    const res = await fetch(url, {
-      method: 'PUT',
-      headers: {
-        Authorization: `Bearer ${blobTokenSafe}`,
-        'Content-Type': contentType,
-      },
-      body: payload as any,
+    await put(key, Buffer.from(body), {
+      access: 'public',
+      addRandomSuffix: false,
+      contentType,
     })
-
-    if (!res.ok) {
-      const text = await res.text().catch(() => '')
-      throw new Error(`Error subiendo a Vercel Blob: ${res.status} ${text}`)
-    }
-
     return key
   }
 
@@ -127,22 +116,15 @@ export const getImageFromR2 = async (filename: string) => {
   }
 
   if (vercelEnabled) {
-    const url = `https://api.vercel.com/v1/blob/stores/${blobStoreIdSafe}/objects/${encodeURIComponent(key)}`
-    const res = await fetch(url, {
-      method: 'GET',
-      headers: {
-        Authorization: `Bearer ${blobTokenSafe}`,
-      },
-    })
-
-    if (!res.ok) {
-      throw new Error(`Archivo no encontrado en Vercel Blob: ${res.status}`)
+    const result = await get(key, { access: 'public' })
+    if (!result || result.statusCode !== 200) {
+      throw new Error(`Archivo no encontrado en Vercel Blob: ${key}`)
     }
 
-    const arrayBuffer = await res.arrayBuffer()
-    const Body = Buffer.from(arrayBuffer)
-    const ContentType = res.headers.get('content-type') || getContentType(key.replace(/^noticias\//, ''))
-    return { Body, ContentType }
+    return {
+      Body: result.stream,
+      ContentType: result.blob.contentType || getContentType(key),
+    }
   }
 
   const Body = await readFile(localFilePath(key.replace(/^noticias\//, '')))
@@ -166,19 +148,7 @@ export const deleteImageFromR2 = async (filename: string) => {
   }
 
   if (vercelEnabled) {
-    const url = `https://api.vercel.com/v1/blob/stores/${blobStoreIdSafe}/objects/${encodeURIComponent(key)}`
-    const res = await fetch(url, {
-      method: 'DELETE',
-      headers: {
-        Authorization: `Bearer ${blobTokenSafe}`,
-      },
-    })
-
-    if (!res.ok) {
-      const text = await res.text().catch(() => '')
-      throw new Error(`Error eliminando en Vercel Blob: ${res.status} ${text}`)
-    }
-
+    await del(key)
     return
   }
 

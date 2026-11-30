@@ -24,6 +24,7 @@ const initialForm: RegistrationData = {
 export default function RegistroPage() {
   const router = useRouter()
   const [form, setForm] = useState(initialForm)
+  const [confirmPassword, setConfirmPassword] = useState('')
   const [adminCode, setAdminCode] = useState('')
   const [isCodeVerified, setIsCodeVerified] = useState(false)
   const [error, setError] = useState('')
@@ -59,6 +60,12 @@ export default function RegistroPage() {
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     setError('')
+
+    if (form.password !== confirmPassword) {
+      setError('Las contraseñas no coinciden')
+      return
+    }
+
     setIsLoading(true)
 
     try {
@@ -197,6 +204,19 @@ export default function RegistroPage() {
                 minLength={8}
                 value={form.password}
                 onChange={(event) => updateField('password', event.target.value)}
+                className="w-full rounded-lg border border-white/20 bg-black/30 px-3 py-2 text-white outline-none focus:border-green-400"
+              />
+            </label>
+
+            <label className="block space-y-1 text-sm">
+              <span>Confirmar contraseña</span>
+              <input
+                autoComplete="new-password"
+                type="password"
+                required
+                minLength={8}
+                value={confirmPassword}
+                onChange={(event) => setConfirmPassword(event.target.value)}
                 className="w-full rounded-lg border border-white/20 bg-black/30 px-3 py-2 text-white outline-none focus:border-green-400"
               />
             </label>
